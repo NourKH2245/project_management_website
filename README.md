@@ -4,7 +4,7 @@
 
 Built with HTML5, CSS3, vanilla JavaScript and SVG. No frameworks, libraries, backend, database or internet connection.
 
-**Live demo:** [YOUR-VERCEL-URL]([https://YOUR-VERCEL-URL](https://project-management-planner.vercel.app/))
+**Live demo:** [website-link](https://project-management-planner.vercel.app/)
 
 ![Project Planner: PERT network diagram with the critical path in red](docs/screenshot.png)
 
