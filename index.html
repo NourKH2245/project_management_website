@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Planner – PERT &amp; CPM Scheduling Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <div>
+        <h1>Project Planner</h1>
+        <p>PERT &amp; CPM Scheduling Tool</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-light" id="btn-example">Load example</button>
+        <button type="button" class="btn btn-light" id="btn-clear">Clear project</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Project statistics">
+      <div class="stat"><span>Activities</span><strong id="stat-activities">0</strong></div>
+      <div class="stat"><span>Dependencies</span><strong id="stat-dependencies">0</strong></div>
+      <div class="stat"><span>Project duration (days)</span><strong id="stat-duration">0</strong></div>
+      <div class="stat stat-critical"><span>Critical activities</span><strong id="stat-critical">0</strong></div>
+    </section>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-section="activities">Activities</button>
+      <button type="button" class="tab" data-section="calculations">Calculations</button>
+      <button type="button" class="tab" data-section="pert">PERT Diagram</button>
+      <button type="button" class="tab" data-section="gantt">GANTT Chart</button>
+      <button type="button" class="tab" data-section="raci">RACI Matrix</button>
+    </nav>
+
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section id="section-activities" class="section active">
+      <div class="card">
+        <h2 id="form-title">Add activity</h2>
+        <form id="activity-form" novalidate>
+          <div class="form-grid">
+            <label>Activity ID<input id="f-id" maxlength="10" placeholder="e.g. E" autocomplete="off"></label>
+            <label class="wide">Activity name<input id="f-name" maxlength="80" placeholder="e.g. Testing" autocomplete="off"></label>
+            <label>Optimistic (O)<input id="f-o" type="number" min="0" step="any"></label>
+            <label>Most likely (M)<input id="f-m" type="number" min="0" step="any"></label>
+            <label>Pessimistic (P)<input id="f-p" type="number" min="0" step="any"></label>
+          </div>
+          <fieldset>
+            <legend>Predecessors (select any number)</legend>
+            <div id="f-preds" class="chips"></div>
+          </fieldset>
+          <div id="form-error" class="form-error" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="btn-save">Add activity</button>
+          <button type="button" class="btn" id="btn-cancel" hidden>Cancel editing</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Activity list</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>ID</th><th>Activity</th><th>O</th><th>M</th><th>P</th><th>Predecessors</th><th>Successors</th><th>Actions</th></tr></thead>
+            <tbody id="activity-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-calculations" class="section">
+      <div class="card">
+        <h2>PERT estimates</h2>
+        <p class="hint">TE = (O + 4M + P) / 6 &nbsp;·&nbsp; σ = (P − O) / 6 &nbsp;·&nbsp; Variance = σ²</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Activity</th><th>O</th><th>M</th><th>P</th><th>Expected (TE)</th><th>Std. deviation</th><th>Variance</th></tr></thead>
+            <tbody id="pert-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>CPM schedule</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Activity</th><th>Duration</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th><th>Critical</th></tr></thead>
+            <tbody id="cpm-rows"></tbody>
+          </table>
+        </div>
+        <div id="cpm-summary" class="summary"></div>
+      </div>
+    </section>
+
+    <section id="section-pert" class="section">
+      <div class="card">
+        <h2>PERT network diagram</h2>
+        <p class="hint">Red marks the critical path. Hover over or focus a node to trace its direct links.</p>
+        <p class="hint">Node layout: ES | duration | EF on top, activity ID in the middle, LS | slack | LF below.</p>
+        <div id="pert-container" class="scroll diagram"></div>
+      </div>
+    </section>
+
+    <section id="section-gantt" class="section">
+      <div class="card">
+        <h2>GANTT chart</h2>
+        <p class="legend"><i class="key key-critical"></i>Critical <i class="key key-normal"></i>Non-critical <i class="key key-slack"></i>Slack</p>
+        <div id="gantt-container" class="scroll"></div>
+      </div>
+    </section>
+
+    <section id="section-raci" class="section">
+      <div class="card">
+        <h2>RACI matrix</h2>
+        <p class="hint"><b>R</b> Responsible (does the work) · <b>A</b> Accountable (approves, exactly one per activity) · <b>C</b> Consulted · <b>I</b> Informed · <b>A/R</b> both</p>
+        <form id="role-form" class="inline-form">
+          <input id="f-role" maxlength="40" placeholder="New role name" aria-label="New role name">
+          <button type="submit" class="btn btn-primary">Add role</button>
+        </form>
+        <div id="raci-container" class="scroll"></div>
+        <div id="raci-checks" class="summary"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/activities.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/pert.js"></script>
+  <script src="js/gantt.js"></script>
+  <script src="js/raci.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
