@@ -4,6 +4,10 @@
 
 Built with HTML5, CSS3, vanilla JavaScript and SVG. No frameworks, libraries, backend, database or internet connection.
 
+**Live demo:** [YOUR-VERCEL-URL](https://YOUR-VERCEL-URL)
+
+![Project Planner: PERT network diagram with the critical path in red](docs/screenshot.png)
+
 ## Features
 
 - Add, edit and delete activities, with multiple predecessors
@@ -71,4 +75,24 @@ Critical path: **A → B → D**. Project duration: **17 days**.
 - Activity IDs are unique, up to 10 characters (letters, digits, `-`, `_`), and start with a letter or digit.
 - Durations are positive, with O ≤ M ≤ P.
 - An activity cannot depend on itself, directly or through others.
-- RACI: each activity should have exactly one Accountable and at least one Responsible.
+
+## RACI check
+
+Each activity in the RACI matrix gets an **OK** or **Incomplete** badge. An activity is **OK** when:
+
+1. It has **exactly one Accountable** (A).
+2. It has **at least one Responsible** (R).
+
+Notes:
+
+- **A/R** counts as both Accountable and Responsible, so a single A/R is enough to pass.
+- **C** (Consulted) and **I** (Informed) are not checked.
+- Choosing a new Accountable removes the previous one, so an activity cannot end up with two.
+- Incomplete activities are listed under the matrix with the reason: no Accountable, more than one Accountable, or no Responsible.
+
+## Limitations
+
+- Tested in Chromium only.
+- Durations are plain days, without calendars, weekends or holidays.
+- Very large networks may still have crossing arrows in the PERT diagram.
+- No file import or export; data is kept in the browser's local storage.
