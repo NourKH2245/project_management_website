@@ -4,9 +4,17 @@
 
 Built with HTML5, CSS3, vanilla JavaScript and SVG. No frameworks, libraries, backend, database or internet connection.
 
-**Live demo:** [website-link](https://project-management-planner.vercel.app/)
+**Live demo:** [website-link-on-vercel](https://project-management-planner.vercel.app/)
 
-![Project Planner: PERT network diagram with the critical path in red](docs/screenshot.png)
+## Screenshots
+
+| Activities | PERT diagram |
+|---|---|
+| ![Activities page](docs/screenshots/activity_page.png) | ![PERT network diagram](docs/screenshots/PERT_chart.png) |
+
+| GANTT chart | RACI matrix |
+|---|---|
+| ![GANTT chart](docs/screenshots/GANTT_chart.png) | ![RACI matrix](docs/screenshots/RACI_matrix.png) |
 
 ## Features
 
