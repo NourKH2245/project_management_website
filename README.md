@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Project Planner
 
 **PERT & CPM Scheduling Tool**: a one-page project management app that turns a list of activities into a schedule, a PERT network diagram, a GANTT chart and a RACI matrix.
@@ -73,6 +72,3 @@ Critical path: **A → B → D**. Project duration: **17 days**.
 - Durations are positive, with O ≤ M ≤ P.
 - An activity cannot depend on itself, directly or through others.
 - RACI: each activity should have exactly one Accountable and at least one Responsible.
-=======
-# project_management_website
->>>>>>> e92ea7b4e67f8e14859ba56f73c096bd7fd25e9016e3e049cc0b9aa3cdb5bdab
